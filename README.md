@@ -27,7 +27,7 @@ Runs checks on everything and reports pass/fail.
 ## Install
 
 ```bash
-claude plugin marketplace add kofifort/domain-expansion
+claude plugin marketplace add kofort9/domain-expansion
 claude plugin install domain-expansion
 ```
 
