@@ -1,0 +1,2 @@
+# Claude Code shell init (sources before every Bash tool command)
+export CLAUDE_ENV_FILE="$HOME/.claude/shell-init.sh"

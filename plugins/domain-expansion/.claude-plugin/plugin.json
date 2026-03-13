@@ -1,0 +1,6 @@
+{
+  "name": "domain-expansion",
+  "version": "1.0.0",
+  "description": "Full dev environment setup for a new Mac — Homebrew, Ghostty, oh-my-zsh, shell configs, Claude Code MCPs, and plugins.",
+  "author": "kofifort"
+}

@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Mock claude CLI for Docker testing
+# Tracks MCP servers and plugins in state files
+
+STATE_DIR="$HOME/.mock-claude"
+mkdir -p "$STATE_DIR/mcps" "$STATE_DIR/plugins"
+
+case "$1" in
+    mcp)
+        case "$2" in
+            add)
+                # Parse the MCP name: skip flags to find the server name
+                shift 2  # past "mcp add"
+                name=""
+                while [ $# -gt 0 ]; do
+                    case "$1" in
+                        -s|--scope) shift ;; # skip scope value
+                        --transport) shift ;; # skip transport value
+                        --) shift; break ;;
+                        -*) ;;               # skip other flags
+                        *)
+                            if [ -z "$name" ]; then
+                                name="$1"
+                            fi
+                            ;;
+                    esac
+                    shift
+                done
+                if [ -n "$name" ]; then
+                    touch "$STATE_DIR/mcps/$name"
+                    echo "Added MCP server: $name (mock)"
+                fi
+                ;;
+            list)
+                for f in "$STATE_DIR/mcps"/*; do
+                    [ -f "$f" ] && echo "$(basename "$f"): stdio"
+                done
+                ;;
+        esac
+        ;;
+    plugin)
+        case "$2" in
+            install)
+                touch "$STATE_DIR/plugins/$3"
+                echo "Installed plugin: $3 (mock)"
+                ;;
+            list)
+                for f in "$STATE_DIR/plugins"/*; do
+                    [ -f "$f" ] && echo "$(basename "$f")"
+                done
+                ;;
+        esac
+        ;;
+    *)
+        echo "mock claude: unknown command $*" >&2
+        ;;
+esac

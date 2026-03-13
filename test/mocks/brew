@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Mock brew command for Docker testing
+# Tracks installed packages in a state file
+
+STATE_DIR="$HOME/.mock-brew"
+mkdir -p "$STATE_DIR/casks" "$STATE_DIR/formulae"
+
+case "$1" in
+    --prefix)
+        echo "/opt/homebrew"
+        ;;
+    install)
+        if [ "$2" = "--cask" ]; then
+            touch "$STATE_DIR/casks/$3"
+            echo "==> Installing $3 (mock)"
+        else
+            touch "$STATE_DIR/formulae/$2"
+            echo "==> Installing $2 (mock)"
+        fi
+        ;;
+    list)
+        if [ "$2" = "--cask" ]; then
+            [ -f "$STATE_DIR/casks/$3" ] && exit 0 || exit 1
+        else
+            [ -f "$STATE_DIR/formulae/$2" ] && exit 0 || exit 1
+        fi
+        ;;
+    shellenv)
+        echo "export PATH=\"/opt/homebrew/bin:\$PATH\""
+        ;;
+    *)
+        echo "mock brew: unknown command $*" >&2
+        ;;
+esac
